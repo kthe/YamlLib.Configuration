@@ -13,7 +13,7 @@ SHA-256:
 Regenerate it from a checkout beside this repository:
 
 ```powershell
-dotnet pack ..\1003-yaml\src\YamlLib\YamlLib.csproj -c Release `
+dotnet pack ..\YamlLib\src\YamlLib\YamlLib.csproj -c Release `
   -o bootstrap-packages /p:Version=1.0.0
 ```
 

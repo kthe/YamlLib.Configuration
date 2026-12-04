@@ -11,15 +11,13 @@
     <PackageReleaseNotes>Initial 1.0.0 stable release. See the repository changelog.</PackageReleaseNotes>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-    <YamlLibProjectPath Condition="'$(YamlLibProjectPath)' == ''">$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\..\..\1003-yaml\src\YamlLib\YamlLib.csproj'))</YamlLibProjectPath>
   </PropertyGroup>
 
   <ItemGroup>
     <None Include="README.md" Pack="true" PackagePath="/" />
     <PackageReference Include="Microsoft.Extensions.Configuration.FileExtensions" Version="10.0.13" />
     <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="10.0.13" />
-    <ProjectReference Include="$(YamlLibProjectPath)" Condition="Exists('$(YamlLibProjectPath)')" />
-    <PackageReference Include="YamlLib" Version="1.0.0" Condition="!Exists('$(YamlLibProjectPath)')" />
+    <PackageReference Include="YamlLib" Version="1.0.0" />
   </ItemGroup>
 
 </Project>

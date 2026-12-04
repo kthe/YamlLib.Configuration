@@ -2,7 +2,7 @@
 
 `YamlLib.Configuration` loads `.yaml` and `.yml` files through
 `Microsoft.Extensions.Configuration`. It is a companion package to
-[YamlLib](https://github.com/kthe/1003-yaml).
+[YamlLib](https://github.com/kthe/YamlLib).
 
 ## Requirements
 
@@ -67,11 +67,9 @@ dotnet test YamlLib.Configuration.slnx -c Release
 dotnet pack src\YamlLib.Configuration\YamlLib.Configuration.csproj -c Release -o artifacts\packages
 ```
 
-When this repository is cloned beside `1003-yaml`, the projects automatically use
-the sibling core project. Clean standalone clones use the verified
-[`1.0.0` bootstrap package](bootstrap-packages/README.md) until `YamlLib 1.0.0`
-is manually published to NuGet.org. After that publication, the bootstrap source
-can be removed.
+Until `YamlLib 1.0.0` is published on NuGet.org, this repository uses the verified
+[`1.0.0` bootstrap package](bootstrap-packages/README.md). After that publication,
+remove the bootstrap source and package.
 
 ## Reproduce performance measurements
 
