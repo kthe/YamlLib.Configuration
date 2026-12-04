@@ -68,7 +68,10 @@ dotnet pack src\YamlLib.Configuration\YamlLib.Configuration.csproj -c Release -o
 ```
 
 When this repository is cloned beside `1003-yaml`, the projects automatically use
-the sibling core project. Otherwise they use the released `YamlLib` NuGet package.
+the sibling core project. Clean standalone clones use the verified
+[`1.0.0` bootstrap package](bootstrap-packages/README.md) until `YamlLib 1.0.0`
+is manually published to NuGet.org. After that publication, the bootstrap source
+can be removed.
 
 ## Reproduce performance measurements
 

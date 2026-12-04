@@ -19,10 +19,6 @@ jobs:
       - uses: actions/checkout@v4
         with:
           path: YamlLib.Configuration
-      - uses: actions/checkout@v4
-        with:
-          repository: kthe/1003-yaml
-          path: 1003-yaml
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 11.0.x
