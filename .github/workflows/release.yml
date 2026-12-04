@@ -1,0 +1,39 @@
+name: Prepare release package
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: SemVer version to validate (package is not published)
+        required: true
+
+permissions:
+  contents: read
+  id-token: write
+  attestations: write
+
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: YamlLib.Configuration
+      - uses: actions/checkout@v4
+        with:
+          repository: kthe/1003-yaml
+          path: 1003-yaml
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 11.0.x
+      - run: dotnet test YamlLib.Configuration.slnx -c Release
+        working-directory: YamlLib.Configuration
+      - run: dotnet pack src/YamlLib.Configuration/YamlLib.Configuration.csproj -c Release -o artifacts/packages /p:Version="${{ inputs.version }}"
+        working-directory: YamlLib.Configuration
+      - uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: YamlLib.Configuration/artifacts/packages/*
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-candidate-${{ inputs.version }}
+          path: YamlLib.Configuration/artifacts/packages/*

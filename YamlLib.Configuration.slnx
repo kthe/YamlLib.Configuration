@@ -1,0 +1,15 @@
+<Solution>
+  <Folder Name="/benchmarks/">
+    <Project Path="benchmarks/YamlLib.Configuration.Benchmarks/YamlLib.Configuration.Benchmarks.csproj" />
+  </Folder>
+  <Folder Name="/samples/">
+    <Project Path="samples/YamlLib.Configuration.Demo/YamlLib.Configuration.Demo.csproj" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/YamlLib.Configuration/YamlLib.Configuration.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/YamlLib.Configuration.Tests/YamlLib.Configuration.Tests.csproj" />
+    <Project Path="tests/YamlLib.Configuration.PublicApi.Tests/YamlLib.Configuration.PublicApi.Tests.csproj" />
+  </Folder>
+</Solution>

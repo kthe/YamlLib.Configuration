@@ -1,0 +1,68 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: ${{ matrix.os }} / ${{ matrix.framework }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        framework: [net10.0, net11.0]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: YamlLib.Configuration
+      - uses: actions/checkout@v4
+        with:
+          repository: kthe/1003-yaml
+          path: 1003-yaml
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            10.0.x
+            11.0.x
+      - run: dotnet test tests/YamlLib.Configuration.Tests/YamlLib.Configuration.Tests.csproj -c Release -f ${{ matrix.framework }}
+        working-directory: YamlLib.Configuration
+
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: YamlLib.Configuration
+      - uses: actions/checkout@v4
+        with:
+          repository: kthe/1003-yaml
+          path: 1003-yaml
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 11.0.x
+      - name: Validate Markdown
+        shell: pwsh
+        run: ./tools/Verify-Markdown.ps1
+        working-directory: YamlLib.Configuration
+      - name: Audit NuGet dependencies
+        shell: pwsh
+        run: ./tools/Verify-NuGetSecurity.ps1
+        working-directory: YamlLib.Configuration
+      - run: dotnet build YamlLib.Configuration.slnx -c Release
+        working-directory: YamlLib.Configuration
+      - run: dotnet test tests/YamlLib.Configuration.PublicApi.Tests -c Release
+        working-directory: YamlLib.Configuration
+      - run: dotnet pack src/YamlLib.Configuration/YamlLib.Configuration.csproj -c Release --no-build -o artifacts/packages
+        working-directory: YamlLib.Configuration
+      - run: pwsh -File tools/Run-Benchmarks.ps1 -Job Dry
+        working-directory: YamlLib.Configuration
+      - uses: actions/upload-artifact@v4
+        with:
+          name: packages
+          path: YamlLib.Configuration/artifacts/packages/*

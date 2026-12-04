@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>netstandard2.0;netstandard2.1;net10.0;net11.0</TargetFrameworks>
+    <LangVersion>latest</LangVersion>
+    <PackageId>YamlLib.Configuration</PackageId>
+    <Title>YamlLib.Configuration</Title>
+    <Description>YAML file configuration provider for Microsoft.Extensions.Configuration.</Description>
+    <PackageTags>yaml;configuration;appsettings;aspnetcore</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageReleaseNotes>Initial 1.0.0 stable release. See the repository changelog.</PackageReleaseNotes>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <YamlLibProjectPath Condition="'$(YamlLibProjectPath)' == ''">$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\..\..\1003-yaml\src\YamlLib\YamlLib.csproj'))</YamlLibProjectPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="/" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.FileExtensions" Version="10.0.13" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="10.0.13" />
+    <ProjectReference Include="$(YamlLibProjectPath)" Condition="Exists('$(YamlLibProjectPath)')" />
+    <PackageReference Include="YamlLib" Version="1.0.0" Condition="!Exists('$(YamlLibProjectPath)')" />
+  </ItemGroup>
+
+</Project>
