@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.1
+
+- Refresh provider-load measurements and verify every fixture value before timing.
+- Include YamlLib 1.0.2 charts measured against YamlDotNet 18.1.1 with stable BenchmarkDotNet 0.15.8.
+- Add regression checks for culture, duplicate keys, aliases, and depth.
+- Keep the YamlLib 1.0.0 minimum dependency and existing configuration behavior.
+
 ## 1.0.0
 
 Initial standalone release of `YamlLib.Configuration`.

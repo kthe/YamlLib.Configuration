@@ -12,10 +12,10 @@ with older frameworks; those are not additional packaged or tested targets.
 
 ## Install
 
-[Download YamlLib.Configuration 1.0.0 from NuGet](https://www.nuget.org/packages/YamlLib.Configuration/1.0.0).
+[Download YamlLib.Configuration 1.0.1 from NuGet](https://www.nuget.org/packages/YamlLib.Configuration/1.0.1).
 
 ```shell
-dotnet add package YamlLib.Configuration --version 1.0.0
+dotnet add package YamlLib.Configuration --version 1.0.1
 ```
 
 YamlLib is installed automatically as a dependency.
@@ -91,34 +91,34 @@ Measured provider loads on .NET 10.0.15, Windows x64, Ryzen 5 5600X:
 
 | Services | Mean load time | 99.9% CI half-width | Managed allocation |
 | --- | ---: | ---: | ---: |
-| 1 | 1.546 us | 0.4192 us | 13.29 KiB |
-| 64 | 63.992 us | 13.8367 us | 104.81 KiB |
-| 1,024 | 1,280.851 us | 409.6745 us | 1,699.92 KiB |
+| 1 | 1.543 us | 1.271 us | 13.29 KiB |
+| 64 | 65.951 us | 20.493 us | 104.81 KiB |
+| 1,024 | 1,236.617 us | 134.395 us | 1,699.92 KiB |
 
 The ShortRun creates and loads a provider from prebuilt UTF-8 bytes; it excludes
 disk I/O and options binding. Three warmups and three measured iterations mean
-timing uncertainty is substantial. Versions: Configuration **1.0.0 source
+timing uncertainty is substantial. Versions: Configuration **1.0.1 source
 checkout**, YamlLib **1.0.0**, Microsoft.Extensions.Configuration.FileExtensions
 **10.0.13**, BenchmarkDotNet **0.15.8**, SDK **11.0.100**.
-[Provider results and methodology](https://github.com/kthe/YamlLib.Configuration/blob/v1.0.0/docs/performance.md).
+[Provider results and methodology](https://github.com/kthe/YamlLib.Configuration/blob/v1.0.1/docs/performance.md).
 
 ### Core typed serialization
 
-These charts measure **YamlLib 1.0.1 typed serializers**, not Configuration
+These charts measure **YamlLib 1.0.2 typed serializers**, not Configuration
 provider loading. They include runtime/generated YamlLib and System.Text.Json,
 and YamlDotNet, at three sizes on .NET 10 and .NET 11.
 In this warmed workload, YamlLib's times and allocations are closer to
 System.Text.Json than to YamlDotNet. This is not a universal ranking or a claim
 of format, feature, or API equivalence.
 
-![Core typed serialization read/write speed](https://raw.githubusercontent.com/kthe/YamlLib/v1.0.1/docs/performance/speed.svg)
+![Core typed serialization read/write speed](https://raw.githubusercontent.com/kthe/YamlLib/v1.0.2/docs/performance/speed.svg)
 
-![Core typed serialization managed allocations](https://raw.githubusercontent.com/kthe/YamlLib/v1.0.1/docs/performance/allocation.svg)
+![Core typed serialization managed allocations](https://raw.githubusercontent.com/kthe/YamlLib/v1.0.2/docs/performance/allocation.svg)
 
-Reference: YamlDotNet **18.1.0**, System.Text.Json **10.0.15 / 11.0.0**,
-BenchmarkDotNet **0.16.0-preview.2**, SDK **11.0.100**. Five measured iterations;
+Reference: YamlDotNet **18.1.1**, System.Text.Json **10.0.15 / 11.0.0**,
+BenchmarkDotNet **0.15.8**, SDK **11.0.100**. Five measured iterations;
 identical YAML inputs, equivalent JSON values, warmed contracts, one machine.
-[Core results and methodology](https://github.com/kthe/YamlLib/blob/v1.0.1/docs/performance.md).
+[Core results and methodology](https://github.com/kthe/YamlLib/blob/v1.0.2/docs/performance.md).
 
 ## Typed models and YAML document editing
 
@@ -126,7 +126,7 @@ Use **YamlLib** directly to serialize/deserialize C# models, use source-generate
 contracts, or inspect/edit a YAML document tree. This Configuration package
 instead loads YAML into string-valued `IConfiguration` keys.
 
-[Download YamlLib from NuGet](https://www.nuget.org/packages/YamlLib/1.0.1) ·
+[Download YamlLib from NuGet](https://www.nuget.org/packages/YamlLib/1.0.2) ·
 [Serialization and editing examples](https://github.com/kthe/YamlLib#get-started) ·
 [Source-generation examples](https://github.com/kthe/YamlLib#source-generated-serialization) ·
 [Source repository](https://github.com/kthe/YamlLib)
