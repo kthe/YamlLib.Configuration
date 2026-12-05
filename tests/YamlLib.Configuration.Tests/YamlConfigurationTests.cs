@@ -24,6 +24,49 @@ public sealed class YamlConfigurationTests : IDisposable
         Assert.Equal(["one", "two"], settings.Tags);
     }
 
+    /// <summary>Checks strict parsing at the configuration provider boundary.</summary>
+    public sealed class YamlConfigurationValidationTests
+    {
+        /// <summary>Invalid configuration cannot introduce duplicate paths or unsupported merge keys.</summary>
+        /// <param name="text">Configuration document to reject.</param>
+        [Theory]
+        [InlineData("Section: {Name: first}\nsection: {Other: second}")]
+        [InlineData("defaults: {name: first}\nitem: {<<: {name: second}}")]
+        public void RejectsDuplicateAndMergeKeys(string text)
+        {
+            var provider = new YamlConfigurationProvider(new YamlConfigurationSource());
+            using var stream = new MemoryStream(Encoding.UTF8.GetBytes(text));
+            Assert.Throws<FormatException>(() => provider.Load(stream));
+            Assert.True(stream.CanRead);
+        }
+
+        /// <summary>The provider enforces the flattener nesting limit while reading a stream.</summary>
+        [Fact]
+        public void RejectsExcessiveDepth()
+        {
+            var text = "value";
+            for (var index = 0; index < 65; index++)
+            {
+                text = "{nested: " + text + "}";
+            }
+
+            var provider = new YamlConfigurationProvider(new YamlConfigurationSource());
+            using var stream = new MemoryStream(Encoding.UTF8.GetBytes(text));
+            var exception = Assert.Throws<FormatException>(() => provider.Load(stream));
+            Assert.Contains("depth", exception.Message, StringComparison.OrdinalIgnoreCase);
+        }
+
+        /// <summary>The provider enforces the configured input character limit.</summary>
+        [Fact]
+        public void RejectsOversizedInput()
+        {
+            var provider = new YamlConfigurationProvider(new YamlConfigurationSource { MaxInputLength = 8 });
+            using var stream = new MemoryStream(Encoding.UTF8.GetBytes("key: value"));
+            var exception = Assert.Throws<YamlException>(() => provider.Load(stream));
+            Assert.Contains("maximum length of 8", exception.Message, StringComparison.Ordinal);
+        }
+    }
+
     [Fact]
     public void AppliesEnvironmentThenLaterProviderPrecedence()
     {
