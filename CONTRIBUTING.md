@@ -57,13 +57,17 @@ maintainer authorization; preparing an artifact does not publish a release.
 
 1. Confirm the dependency exists on NuGet.org and CI passes for the exact commit.
 2. Update the changelog and both READMEs for the release being published.
-3. Run **Prepare release package** with the intended SemVer version.
+3. Configure the `release` environment to allow only the `main` branch, with
+   no tag deployment rules or administrator bypass. Run **Prepare release package** from `main` with
+   the intended SemVer version; other refs must fail before privileged packing.
 4. Check the candidate's version, source commit, README, XML docs, framework
    assets, dependencies, and build attestation.
-5. With explicit authorization, manually upload the exact candidate package and
-   symbols to NuGet.org. Wait for validation/indexing and verify a fresh restore.
-6. Create the matching immutable Git tag and GitHub release at that commit,
-   attach the validated artifacts, and link the published NuGet package.
+5. With explicit authorization, create the matching immutable Git tag at that
+   commit so tag-pinned README links resolve. Manually upload the exact candidate
+   package and symbols to NuGet.org. Wait for validation/indexing and verify a
+   fresh restore.
+6. Publish the matching GitHub release, attach the validated artifacts, and
+   link the published NuGet package.
 
 Do not enable automatic NuGet publication as part of routine release work.
 

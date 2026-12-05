@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.0 (unreleased)
+## 1.0.0
 
 Initial standalone release of `YamlLib.Configuration`.
 
@@ -10,3 +10,6 @@ Initial standalone release of `YamlLib.Configuration`.
 - Support reload-on-change and explicit file providers.
 - Include focused functional, public-API, and reproducible benchmark coverage.
 - Restore the published YamlLib 1.0.0 dependency directly from NuGet.org.
+- Include measured provider results and clearly attributed core serializer charts.
+- Provide direct NuGet downloads and links explaining each package's purpose.
+- Restrict manual release candidates to main and a branch-restricted environment.
