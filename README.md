@@ -4,15 +4,21 @@
 `Microsoft.Extensions.Configuration`. It is a companion package to
 [YamlLib](https://github.com/kthe/YamlLib).
 
+[![CI](https://github.com/kthe/YamlLib.Configuration/actions/workflows/ci.yml/badge.svg)](https://github.com/kthe/YamlLib.Configuration/actions/workflows/ci.yml)
+
 ## Requirements
 
 - .NET 11 SDK for development
 - Targets .NET Standard 2.0, .NET Standard 2.1, .NET 10, and .NET 11
+- Depends on [YamlLib 1.0.0](https://www.nuget.org/packages/YamlLib/1.0.0)
+  and Microsoft.Extensions.Configuration 10.0.13 or newer
 
 ## Install
 
-The packages are not yet published on NuGet.org. Until publication, build and
-install them from a local feed using the instructions below. Once published:
+`YamlLib 1.0.0` is published on NuGet.org. `YamlLib.Configuration 1.0.0` is
+being prepared for its own release; it is not published yet. Until then, use
+the [local package instructions](#try-configuration-before-publication).
+After Configuration is published:
 
 ```shell
 dotnet add package YamlLib.Configuration
@@ -66,14 +72,46 @@ providers, such as environment variables, retain their precedence. When a
 matching JSON source is absent, its YAML source is appended instead. Use
 `AddYamlFile` for `.yml` or custom filenames.
 
-## Try the packages before publication
+The base file is required when `optional: false`; the environment-specific file
+remains optional. `AddYamlFile` defaults to a required file without reloads;
+`AddYamlAppSettings` defaults to optional files with reloads enabled.
 
-With both repositories checked out next to one another, run these commands from
-the configuration repository in PowerShell:
+### Bind application settings
+
+Add `Microsoft.Extensions.Configuration.Binder` to bind a section to a model:
+
+```csharp
+var settings = configuration.GetSection("App").Get<AppSettings>()
+    ?? throw new InvalidOperationException("The App section is missing.");
+
+Console.WriteLine(settings.Port);
+
+public sealed class AppSettings
+{
+    public int Port { get; set; }
+}
+```
+
+Nested mappings use colon-separated configuration keys; sequence elements use
+numeric indexes, such as `App:Features:0`. Configuration values are strings, just
+as with the JSON provider. For typed YAML serialization or document editing,
+use YamlLib directly.
+
+The [demo application](samples/YamlLib.Configuration.Demo) shows host integration,
+options binding, environment/command-line overrides, and YAML round trips:
+
+```powershell
+dotnet run --project samples\YamlLib.Configuration.Demo -c Release
+```
+
+## Try Configuration before publication
+
+Run these commands from this repository in PowerShell. YamlLib and the Microsoft
+dependencies are restored from NuGet.org; no adjacent YamlLib checkout or
+bootstrap package is needed.
 
 ```powershell
 $feed = Join-Path (Get-Location) 'artifacts\local-feed'
-dotnet pack ..\YamlLib\src\YamlLib\YamlLib.csproj -c Release -o $feed
 dotnet pack src\YamlLib.Configuration\YamlLib.Configuration.csproj -c Release -o $feed
 ```
 
@@ -88,10 +126,9 @@ dotnet add package YamlLib.Configuration --version 1.0.0
 
 Keep NuGet.org configured as well for the Microsoft.Extensions dependencies. Do
 not overwrite an existing `NuGet.Config`; add the source to that file instead.
-Both local packages must be available to the consumer. NuGet caches packages by
-version, so rebuilding an unpublished package with the same version can require
-clearing that package from the consumer's NuGet cache or using a fresh package
-version.
+NuGet caches packages by version. When testing a rebuilt unpublished package,
+use an isolated consumer cache or a new prerelease version rather than replacing
+a published package.
 
 ## Input constraints
 
@@ -112,18 +149,42 @@ builder.Configuration.AddYamlFile(source =>
 ## Build and test
 
 ```powershell
-dotnet restore YamlLib.Configuration.slnx
+dotnet restore YamlLib.Configuration.slnx --force --no-cache
 dotnet test YamlLib.Configuration.slnx -c Release
 dotnet pack src\YamlLib.Configuration\YamlLib.Configuration.csproj -c Release -o artifacts\packages
+pwsh -File tools\Verify-Markdown.ps1
+pwsh -File tools\Verify-NuGetSecurity.ps1
 ```
 
-Until `YamlLib 1.0.0` is published on NuGet.org, this repository uses the verified
-[`1.0.0` bootstrap package](bootstrap-packages/README.md). After that publication,
-remove the bootstrap source and package.
+CI tests .NET 10 and .NET 11 on Windows, Linux, and macOS. The package job builds
+all four library targets, checks the public API, audits dependencies, validates
+Markdown, packs the library, and runs a benchmark smoke check.
+
+## Benchmarks
+
+```powershell
+pwsh -File tools\Run-Benchmarks.ps1 -Job Dry
+pwsh -File tools\Run-Benchmarks.ps1 -Job Short
+```
+
+`Dry` checks that the benchmark workloads run; it is not timing evidence.
+`Short` records measurements in `artifacts\benchmarks\results`. Report the
+runtime, workload, machine, and measurement uncertainty with any performance
+claim. The core library's serialization charts do not measure this configuration
+provider.
+
+## Release and contribution
+
+This repository is independently versioned using SemVer. The manual
+[release workflow](https://github.com/kthe/YamlLib.Configuration/actions/workflows/release.yml)
+validates, packs, and attests a candidate; it does not publish to NuGet.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for verification and release steps.
 
 ## Feedback
 
 Report bugs and request features in
 [GitHub Issues](https://github.com/kthe/YamlLib.Configuration/issues).
 
-[Changelog](CHANGELOG.md) · [MIT license](LICENSE)
+[Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) ·
+[Security policy](SECURITY.md) · [Code of conduct](CODE_OF_CONDUCT.md) ·
+[MIT license](LICENSE)

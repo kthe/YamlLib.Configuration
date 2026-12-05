@@ -15,21 +15,34 @@ permissions:
 jobs:
   pack:
     runs-on: ubuntu-latest
+    env:
+      PACKAGE_VERSION: ${{ inputs.version }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           path: YamlLib.Configuration
-      - uses: actions/setup-dotnet@v4
+          fetch-depth: 0
+      - uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: 11.0.x
+          dotnet-version: |
+            10.0.x
+            11.0.x
+      - name: Validate Markdown
+        shell: pwsh
+        run: ./tools/Verify-Markdown.ps1
+        working-directory: YamlLib.Configuration
+      - name: Audit NuGet dependencies
+        shell: pwsh
+        run: ./tools/Verify-NuGetSecurity.ps1
+        working-directory: YamlLib.Configuration
       - run: dotnet test YamlLib.Configuration.slnx -c Release
         working-directory: YamlLib.Configuration
-      - run: dotnet pack src/YamlLib.Configuration/YamlLib.Configuration.csproj -c Release -o artifacts/packages /p:Version="${{ inputs.version }}"
+      - run: dotnet pack src/YamlLib.Configuration/YamlLib.Configuration.csproj -c Release -o artifacts/packages /p:Version="$PACKAGE_VERSION"
         working-directory: YamlLib.Configuration
-      - uses: actions/attest-build-provenance@v2
+      - uses: actions/attest-build-provenance@v4
         with:
           subject-path: YamlLib.Configuration/artifacts/packages/*
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: release-candidate-${{ inputs.version }}
           path: YamlLib.Configuration/artifacts/packages/*

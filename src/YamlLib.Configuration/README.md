@@ -6,9 +6,10 @@ This package is maintained in
 
 ## Install
 
-The packages are not yet published on NuGet.org. For a local pre-publication
-build, see the [repository installation instructions](https://github.com/kthe/YamlLib.Configuration#try-the-packages-before-publication).
-Once published:
+YamlLib 1.0.0 is available on NuGet.org. This companion package is being prepared
+for its first release. Until it is published, see the
+[local package instructions](https://github.com/kthe/YamlLib.Configuration#try-configuration-before-publication).
+After Configuration is published:
 
 ```shell
 dotnet add package YamlLib.Configuration
@@ -43,7 +44,8 @@ Copy `appsettings.yaml` beside the executable by adding this to your project:
 </ItemGroup>
 ```
 
-`AddYamlFile` works like `AddJsonFile` or `AddIniFile`. Later configuration sources
+`AddYamlFile` follows the file-provider conventions of `AddJsonFile` or
+`AddIniFile`. Later configuration sources
 keep their normal precedence, so YAML can be used alongside JSON and environment
 variables.
 
@@ -58,6 +60,10 @@ builder.Configuration.AddYamlAppSettings(builder.Environment.EnvironmentName);
 `appsettings.{Environment}.yaml` immediately after matching JSON sources. Later
 providers retain their precedence. If a matching JSON source is absent, its YAML
 source is appended instead. Use `AddYamlFile` for `.yml` or custom file names.
+
+`AddYamlFile` defaults to a required file without reloads. `AddYamlAppSettings`
+defaults to optional files with reloads; when its base file is required, the
+environment-specific file remains optional.
 
 The configuration file must contain one mapping document. Aliases, duplicate keys,
 merge keys, and non-scalar keys are rejected.
@@ -78,3 +84,8 @@ builder.Configuration.AddYamlFile(source =>
 
 Report issues or request features at
 [github.com/kthe/YamlLib.Configuration/issues](https://github.com/kthe/YamlLib.Configuration/issues).
+
+[Examples and benchmarks](https://github.com/kthe/YamlLib.Configuration) ·
+[Changelog](https://github.com/kthe/YamlLib.Configuration/blob/main/CHANGELOG.md) ·
+[Security policy](https://github.com/kthe/YamlLib.Configuration/blob/main/SECURITY.md) ·
+[MIT license](https://github.com/kthe/YamlLib.Configuration/blob/main/LICENSE)
