@@ -15,10 +15,9 @@
 
 ## Install
 
-`YamlLib 1.0.0` is published on NuGet.org. `YamlLib.Configuration 1.0.0` is
-being prepared for its own release; it is not published yet. Until then, use
-the [local package instructions](#try-configuration-before-publication).
-After Configuration is published:
+`YamlLib.Configuration` is not yet published on NuGet.org. To try it,
+[build a local package](#try-configuration-before-publication).
+After publication:
 
 ```shell
 dotnet add package YamlLib.Configuration
@@ -106,9 +105,8 @@ dotnet run --project samples\YamlLib.Configuration.Demo -c Release
 
 ## Try Configuration before publication
 
-Run these commands from this repository in PowerShell. YamlLib and the Microsoft
-dependencies are restored from NuGet.org; no adjacent YamlLib checkout or
-bootstrap package is needed.
+Run these commands from this repository in PowerShell. Dependencies restore from
+NuGet.org.
 
 ```powershell
 $feed = Join-Path (Get-Location) 'artifacts\local-feed'
