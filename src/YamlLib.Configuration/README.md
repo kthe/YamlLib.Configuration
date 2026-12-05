@@ -6,10 +6,15 @@ This package is maintained in
 
 ## Install
 
-```powershell
-dotnet add package YamlLib
+The packages are not yet published on NuGet.org. For a local pre-publication
+build, see the [repository installation instructions](https://github.com/kthe/YamlLib.Configuration#try-the-packages-before-publication).
+Once published:
+
+```shell
 dotnet add package YamlLib.Configuration
 ```
+
+YamlLib is installed automatically as a dependency.
 
 ```csharp
 using Microsoft.Extensions.Configuration;
@@ -17,12 +22,25 @@ using YamlLib.Configuration;
 
 var configuration = new ConfigurationBuilder()
     .SetBasePath(AppContext.BaseDirectory)
-    .AddJsonFile("appsettings.json", optional: true)
-    .AddYamlFile("app.config.yaml", optional: true, reloadOnChange: true)
-    .AddYamlFile("config.local.yml", optional: true, reloadOnChange: true)
+    .AddYamlFile("appsettings.yaml")
     .Build();
 
 Console.WriteLine(configuration["App:Port"]);
+```
+
+For example:
+
+```yaml
+App:
+  Port: 8080
+```
+
+Copy `appsettings.yaml` beside the executable by adding this to your project:
+
+```xml
+<ItemGroup>
+  <None Update="appsettings.yaml" CopyToOutputDirectory="PreserveNewest" />
+</ItemGroup>
 ```
 
 `AddYamlFile` works like `AddJsonFile` or `AddIniFile`. Later configuration sources
@@ -37,8 +55,9 @@ builder.Configuration.AddYamlAppSettings(builder.Environment.EnvironmentName);
 ```
 
 `AddYamlAppSettings` adds `appsettings.yaml` and
-`appsettings.{Environment}.yaml` next to matching JSON files. Use `AddYamlFile`
-for `.yml` or custom file names.
+`appsettings.{Environment}.yaml` immediately after matching JSON sources. Later
+providers retain their precedence. If a matching JSON source is absent, its YAML
+source is appended instead. Use `AddYamlFile` for `.yml` or custom file names.
 
 The configuration file must contain one mapping document. Aliases, duplicate keys,
 merge keys, and non-scalar keys are rejected.
