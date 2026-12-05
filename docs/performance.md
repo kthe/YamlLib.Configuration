@@ -3,11 +3,11 @@
 ## Reference
 
 Measured on 2026-12-05 using a clean source checkout at
-`ccdddba9d87871917e0e112c4dc454a3e4000b0e`.
+`ea535e12b2e3ce05ff187920e3b1288c770fc630`.
 
 | Component | Version |
 | --- | --- |
-| YamlLib.Configuration | 1.0.0 source checkout |
+| YamlLib.Configuration | 1.0.1 source checkout |
 | YamlLib dependency | 1.0.0 NuGet package |
 | Microsoft.Extensions.Configuration.FileExtensions | 10.0.13 |
 | BenchmarkDotNet | 0.15.8 |
@@ -25,7 +25,8 @@ Each operation creates a `YamlConfigurationProvider` and loads it from a new
 `MemoryStream` over prebuilt UTF-8 YAML. Each of 1, 64, or 1,024 services has
 Name, Port, Enabled, and two Tags values. Fixture construction is outside
 measurement; provider construction, parsing, and configuration flattening are
-inside measurement. Disk I/O, host startup, reload watching, and options binding
+inside measurement. Every fixture value is checked before timing starts.
+Disk I/O, host startup, reload watching, and options binding
 are not measured.
 
 ShortRun uses one process launch, three warmups, and three measured iterations.
@@ -36,7 +37,7 @@ BenchmarkDotNet's KB units use 1,024 bytes (KiB).
 
 There is no JSON-provider baseline and no generated-provider mode in this
 benchmark. The core serializer charts shown in the READMEs are a separate
-[typed serialization comparison](https://github.com/kthe/YamlLib/blob/v1.0.1/docs/performance.md),
+[typed serialization comparison](https://github.com/kthe/YamlLib/blob/v1.0.2/docs/performance.md),
 not measurements of this provider or evidence of feature/API interchangeability.
 
 ## Reproduce
