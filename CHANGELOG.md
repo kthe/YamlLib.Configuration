@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.0
+## 1.0.0 (unreleased)
 
 Initial standalone release of `YamlLib.Configuration`.
 
@@ -9,3 +9,4 @@ Initial standalone release of `YamlLib.Configuration`.
 - Enforce configuration-specific input and nesting limits.
 - Support reload-on-change and explicit file providers.
 - Include focused functional, public-API, and reproducible benchmark coverage.
+- Restore the published YamlLib 1.0.0 dependency directly from NuGet.org.
