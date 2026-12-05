@@ -1,0 +1,220 @@
+{
+   "Title":"YamlLib.Configuration.Benchmarks.YamlConfigurationBenchmarks-20261205-234306",
+   "HostEnvironmentInfo":{
+      "BenchmarkDotNetCaption":"BenchmarkDotNet",
+      "BenchmarkDotNetVersion":"0.15.8",
+      "OsVersion":"Windows 11 (10.0.26300.9974)",
+      "ProcessorName":"AMD Ryzen 5 5600X",
+      "PhysicalProcessorCount":1,
+      "PhysicalCoreCount":6,
+      "LogicalCoreCount":12,
+      "RuntimeVersion":".NET 10.0.15 (10.0.15, 10.0.1526.53008)",
+      "Architecture":"X64",
+      "HasAttachedDebugger":false,
+      "HasRyuJit":true,
+      "Configuration":"RELEASE",
+      "DotNetCliVersion":"11.0.100",
+      "ChronometerFrequency":{
+         "Hertz":10000000
+      },
+      "HardwareTimerKind":"Unknown"
+   },
+   "Benchmarks":[
+      {
+         "DisplayInfo":"YamlConfigurationBenchmarks.LoadProvider: ShortRun(IterationCount=3, LaunchCount=1, WarmupCount=3) [ServiceCount=1]",
+         "Namespace":"YamlLib.Configuration.Benchmarks",
+         "Type":"YamlConfigurationBenchmarks",
+         "Method":"LoadProvider",
+         "MethodTitle":"LoadProvider",
+         "Parameters":"ServiceCount=1",
+         "FullName":"YamlLib.Configuration.Benchmarks.YamlConfigurationBenchmarks.LoadProvider(ServiceCount: 1)",
+         "HardwareIntrinsics":"AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL VectorSize=256",
+         "Statistics":{
+            "OriginalValues":[
+               1546.2181091308594,1569.1705703735352,1523.2145309448242
+            ],
+            "N":3,
+            "Min":1523.2145309448242,
+            "LowerFence":1500.2492904663086,
+            "Q1":1534.7163200378418,
+            "Median":1546.2181091308594,
+            "Mean":1546.2010701497395,
+            "Q3":1557.6943397521973,
+            "UpperFence":1592.1613693237305,
+            "Max":1569.1705703735352,
+            "InterquartileRange":22.97801971435547,
+            "LowerOutliers":[
+               
+            ],
+            "UpperOutliers":[
+               
+            ],
+            "AllOutliers":[
+               
+            ],
+            "StandardError":13.266368603081338,
+            "Variance":527.9896077384667,
+            "StandardDeviation":22.978024452473427,
+            "Skewness":-0.0007415333631321726,
+            "Kurtosis":0.6666666666666667,
+            "ConfidenceInterval":{
+               "N":3,
+               "Mean":1546.2010701497395,
+               "StandardError":13.266368603081338,
+               "Level":12,
+               "Margin":419.2047038235894,
+               "Lower":1126.99636632615,
+               "Upper":1965.405773973329
+            },
+            "Percentiles":{
+               "P0":1523.2145309448242,
+               "P25":1534.7163200378418,
+               "P50":1546.2181091308594,
+               "P67":1554.0219459533691,
+               "P80":1559.9895858764648,
+               "P85":1562.2848320007324,
+               "P90":1564.580078125,
+               "P95":1566.8753242492676,
+               "P100":1569.1705703735352
+            }
+         },
+         "Memory":{
+            "Gen0Collections":426,
+            "Gen1Collections":14,
+            "Gen2Collections":0,
+            "TotalOperations":524288,
+            "BytesAllocatedPerOperation":13608
+         }
+      },{
+         "DisplayInfo":"YamlConfigurationBenchmarks.LoadProvider: ShortRun(IterationCount=3, LaunchCount=1, WarmupCount=3) [ServiceCount=64]",
+         "Namespace":"YamlLib.Configuration.Benchmarks",
+         "Type":"YamlConfigurationBenchmarks",
+         "Method":"LoadProvider",
+         "MethodTitle":"LoadProvider",
+         "Parameters":"ServiceCount=64",
+         "FullName":"YamlLib.Configuration.Benchmarks.YamlConfigurationBenchmarks.LoadProvider(ServiceCount: 64)",
+         "HardwareIntrinsics":"AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL VectorSize=256",
+         "Statistics":{
+            "OriginalValues":[
+               63274.5361328125,63915.478515625,64785.6201171875
+            ],
+            "N":3,
+            "Min":63274.5361328125,
+            "LowerFence":62461.6943359375,
+            "Q1":63595.00732421875,
+            "Median":63915.478515625,
+            "Mean":63991.878255208336,
+            "Q3":64350.54931640625,
+            "UpperFence":65483.8623046875,
+            "Max":64785.6201171875,
+            "InterquartileRange":755.5419921875,
+            "LowerOutliers":[
+               
+            ],
+            "UpperOutliers":[
+               
+            ],
+            "AllOutliers":[
+               
+            ],
+            "StandardError":437.88179231194243,
+            "Variance":575221.3921149571,
+            "StandardDeviation":758.4335119936072,
+            "Skewness":0.0997114321482167,
+            "Kurtosis":0.6666666666666656,
+            "ConfidenceInterval":{
+               "N":3,
+               "Mean":63991.878255208336,
+               "StandardError":437.88179231194243,
+               "Level":12,
+               "Margin":13836.650597303238,
+               "Lower":50155.227657905096,
+               "Upper":77828.52885251158
+            },
+            "Percentiles":{
+               "P0":63274.5361328125,
+               "P25":63595.00732421875,
+               "P50":63915.478515625,
+               "P67":64211.32666015625,
+               "P80":64437.5634765625,
+               "P85":64524.57763671875,
+               "P90":64611.591796875,
+               "P95":64698.60595703125,
+               "P100":64785.6201171875
+            }
+         },
+         "Memory":{
+            "Gen0Collections":52,
+            "Gen1Collections":11,
+            "Gen2Collections":0,
+            "TotalOperations":8192,
+            "BytesAllocatedPerOperation":107328
+         }
+      },{
+         "DisplayInfo":"YamlConfigurationBenchmarks.LoadProvider: ShortRun(IterationCount=3, LaunchCount=1, WarmupCount=3) [ServiceCount=1024]",
+         "Namespace":"YamlLib.Configuration.Benchmarks",
+         "Type":"YamlConfigurationBenchmarks",
+         "Method":"LoadProvider",
+         "MethodTitle":"LoadProvider",
+         "Parameters":"ServiceCount=1024",
+         "FullName":"YamlLib.Configuration.Benchmarks.YamlConfigurationBenchmarks.LoadProvider(ServiceCount: 1024)",
+         "HardwareIntrinsics":"AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL VectorSize=256",
+         "Statistics":{
+            "OriginalValues":[
+               1306633.3984375,1265573.6328125,1270344.7265625
+            ],
+            "N":3,
+            "Min":1265573.6328125,
+            "LowerFence":1237164.35546875,
+            "Q1":1267959.1796875,
+            "Median":1270344.7265625,
+            "Mean":1280850.5859375,
+            "Q3":1288489.0625,
+            "UpperFence":1319283.88671875,
+            "Max":1306633.3984375,
+            "InterquartileRange":20529.8828125,
+            "LowerOutliers":[
+               
+            ],
+            "UpperOutliers":[
+               
+            ],
+            "AllOutliers":[
+               
+            ],
+            "StandardError":12964.771487900582,
+            "Variance":504255899.20043945,
+            "StandardDeviation":22455.642925564156,
+            "Skewness":0.365445095876995,
+            "Kurtosis":0.6666666666666667,
+            "ConfidenceInterval":{
+               "N":3,
+               "Mean":1280850.5859375,
+               "StandardError":12964.771487900582,
+               "Level":12,
+               "Margin":409674.52015946055,
+               "Lower":871176.0657780394,
+               "Upper":1690525.1060969606
+            },
+            "Percentiles":{
+               "P0":1265573.6328125,
+               "P25":1267959.1796875,
+               "P50":1270344.7265625,
+               "P67":1282682.875,
+               "P80":1292117.9296875,
+               "P85":1295746.796875,
+               "P90":1299375.6640625,
+               "P95":1303004.53125,
+               "P100":1306633.3984375
+            }
+         },
+         "Memory":{
+            "Gen0Collections":78,
+            "Gen1Collections":78,
+            "Gen2Collections":78,
+            "TotalOperations":512,
+            "BytesAllocatedPerOperation":1740715
+         }
+      }
+   ]
+}
