@@ -6,10 +6,9 @@ This package is maintained in
 
 ## Install
 
-YamlLib 1.0.0 is available on NuGet.org. This companion package is being prepared
-for its first release. Until it is published, see the
+This package is not yet published on NuGet.org. To try it, see the
 [local package instructions](https://github.com/kthe/YamlLib.Configuration#try-configuration-before-publication).
-After Configuration is published:
+After publication:
 
 ```shell
 dotnet add package YamlLib.Configuration
