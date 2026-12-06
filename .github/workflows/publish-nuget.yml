@@ -137,12 +137,23 @@ jobs:
           package_url="https://api.nuget.org/v3-flatcontainer/yamllib.configuration/$normalized_version/yamllib.configuration.$normalized_version.nupkg"
           for attempt in {1..120}; do
             if curl --fail --location --silent --show-error "$package_url" --output /tmp/YamlLib.Configuration.nupkg; then
-              local_hash="$(sha256sum "artifacts/nuget/YamlLib.Configuration.${PACKAGE_VERSION}.nupkg" | cut -d' ' -f1)"
-              remote_hash="$(sha256sum /tmp/YamlLib.Configuration.nupkg | cut -d' ' -f1)"
-              if [ "$local_hash" != "$remote_hash" ]; then
-                echo "::error::Published NuGet package bytes do not match the release build."
-                exit 1
-              fi
+              rm -rf /tmp/yamllib-configuration-local /tmp/yamllib-configuration-remote
+              unzip -q "artifacts/nuget/YamlLib.Configuration.${PACKAGE_VERSION}.nupkg" -d /tmp/yamllib-configuration-local
+              unzip -q /tmp/YamlLib.Configuration.nupkg -d /tmp/yamllib-configuration-remote
+              while IFS= read -r local_file; do
+                relative_path="${local_file#/tmp/yamllib-configuration-local/}"
+                if ! cmp --silent "$local_file" "/tmp/yamllib-configuration-remote/$relative_path"; then
+                  echo "::error::Published NuGet package payload differs: $relative_path"
+                  exit 1
+                fi
+              done < <(find /tmp/yamllib-configuration-local -type f | sort)
+              while IFS= read -r remote_file; do
+                relative_path="${remote_file#/tmp/yamllib-configuration-remote/}"
+                if [ "$relative_path" != ".signature.p7s" ] && [ ! -f "/tmp/yamllib-configuration-local/$relative_path" ]; then
+                  echo "::error::Published NuGet package contains unexpected content: $relative_path"
+                  exit 1
+                fi
+              done < <(find /tmp/yamllib-configuration-remote -type f | sort)
               exit 0
             fi
             sleep 10
