@@ -52,8 +52,10 @@ Use SemVer 2.0.0 independently of the core YamlLib version:
 
 ## Manual releases
 
-The release workflow is manual and non-publishing. Publishing requires separate
-maintainer authorization; preparing an artifact does not publish a release.
+The candidate workflow remains manual and non-publishing. NuGet publication is
+separate and starts automatically only after the matching GitHub release is
+published. It uses NuGet OIDC trusted publishing; no long-lived API key is
+stored in the repository.
 
 1. Confirm the dependency exists on NuGet.org and CI passes for the exact commit.
 2. Update the changelog and both READMEs for the release being published.
@@ -62,14 +64,13 @@ maintainer authorization; preparing an artifact does not publish a release.
    the intended SemVer version; other refs must fail before privileged packing.
 4. Check the candidate's version, source commit, README, XML docs, framework
    assets, dependencies, and build attestation.
-5. With explicit authorization, create the matching immutable Git tag at that
-   commit so tag-pinned README links resolve. Manually upload the exact candidate
-   package and symbols to NuGet.org. Wait for validation/indexing and verify a
-   fresh restore.
-6. Publish the matching GitHub release, attach the validated artifacts, and
-   link the published NuGet package.
+5. Create the matching immutable Git tag and GitHub release. Publication then
+   rebuilds from that tag, verifies it is reachable from `main`, runs the full
+   suite, publishes the package and symbols with a short-lived OIDC credential,
+   and verifies the NuGet package bytes after indexing.
+6. Confirm the NuGet page and a fresh restore use the released version.
 
-Do not enable automatic NuGet publication as part of routine release work.
+Use a maintenance branch only when an older stable line is separately supported.
 
 ## Reporting issues
 
