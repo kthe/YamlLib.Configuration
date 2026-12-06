@@ -64,10 +64,11 @@ stored in the repository.
    the intended SemVer version; other refs must fail before privileged packing.
 4. Check the candidate's version, source commit, README, XML docs, framework
    assets, dependencies, and build attestation.
-5. Create the matching immutable Git tag and GitHub release. Publication then
-   rebuilds from that tag, verifies it is reachable from `main`, runs the full
-   suite, publishes the package and symbols with a short-lived OIDC credential,
-   and verifies the NuGet package bytes after indexing.
+5. Create the matching immutable Git tag and GitHub release with the validated
+   package and symbols attached. Publication verifies the tag is reachable from
+   `main`, validates and runs the tagged source, downloads those exact release
+   assets, publishes them with a short-lived OIDC credential, and compares the
+   NuGet payload after indexing.
 6. Confirm the NuGet page and a fresh restore use the released version.
 
 Use a maintenance branch only when an older stable line is separately supported.
