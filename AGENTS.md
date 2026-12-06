@@ -21,6 +21,12 @@
   compatible features, and patch versions for compatible fixes.
 - Package versions omit `v`; Git release tags include it. Keep versions and
   changelog consistent; never reuse published versions or move published tags.
-- Keep release automation manual and non-publishing unless a separately reviewed
-  change explicitly enables NuGet publication. Do not publish, push, or change
-  repository visibility without user authorization.
+- Release candidates stay manual and are built only from `main`. NuGet
+  publication runs from an immutable GitHub release tag through
+  `publish-nuget.yml`, uses OIDC trusted publishing, and executes in the
+  dedicated `nuget.org` environment without a long-lived key.
+- Keep the trusted publishing policy restricted to `kthe/YamlLib.Configuration`,
+  `publish-nuget.yml`, the `nuget.org` environment, and the exact
+  `YamlLib.Configuration` package ID scope.
+- Keep `main` as the only release source while there is one active stable line.
+  Create a maintenance branch only for a separately supported older line.
