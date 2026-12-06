@@ -9,6 +9,9 @@ updates:
       cronjob: "0 6 * * *"
     cooldown:
       default-days: 1
+      # The companion library is released by this repository's maintainer.
+      exclude:
+        - YamlLib
   - package-ecosystem: github-actions
     directory: /
     schedule:
